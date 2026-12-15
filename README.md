@@ -1,4 +1,3 @@
-Barman Zarei, [12/15/2026 04:30 ب.ظ]
 Brokipedia
 
 <p align="center">
