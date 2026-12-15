@@ -1,0 +1,37 @@
+# Only needed if you deploy with Wrangler. For dashboard deployment see README_FA.md (paste dist/worker.js).
+name = "brokipedia"
+main = "dist/worker.js"
+compatibility_date = "2024-12-01"
+
+[build]
+command = "node scripts/build.mjs"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "brokipedia"
+database_id = "REPLACE_WITH_D1_ID"
+
+[[vectorize]]
+binding = "VEC"
+index_name = "brokipedia-index"
+
+[[queues.producers]]
+binding = "JOBS"
+queue = "brokipedia-jobs"
+
+[[queues.consumers]]
+queue = "brokipedia-jobs"
+max_batch_size = 5
+max_retries = 3
+
+[triggers]
+crons = ["0 */6 * * *"]
+
+[vars]
+# GROQ_MODEL is optional. Default: openai/gpt-oss-120b with automatic fallbacks.
+ALLOW_GUEST = "true"
+
+# Secrets (never put in this file):  wrangler secret put GROQ_API_KEY | EITAA_BOT_TOKEN | SESSION_SECRET

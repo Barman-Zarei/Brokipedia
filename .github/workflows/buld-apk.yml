@@ -1,0 +1,99 @@
+name: Build Brokipedia APK
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('/*.gradle*', '/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Install Project Dependencies
+        run: npm ci
+
+      - name: Install Capacitor
+        run: |
+          npm install --no-save --package-lock=false \
+            @capacitor/core@6.2.0 \
+            @capacitor/cli@6.2.0 \
+            @capacitor/android@6.2.0
+
+      - name: Prepare Web Assets
+        run: |
+          mkdir -p www
+          cp web/index.html www/index.html
+
+      - name: Add Android Platform
+        run: npx cap add android
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew assembleDebug --stacktrace \
+            2>&1 | tee ../build.log
+
+      - name: Upload APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: brokipedia-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload Full Build Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: brokipedia-build-log
+          path: build.log
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Upload Android Logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: brokipedia-android-logs
+          path: |
+            android/**/*.log
+            android/app/build/reports/**
+          if-no-files-found: ignore
+          retention-days: 30

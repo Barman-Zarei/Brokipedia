@@ -1,0 +1,26 @@
+{
+  "name": "brokipedia",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:local": "wrangler d1 migrations apply brokipedia --local",
+    "db:remote": "wrangler d1 migrations apply brokipedia --remote",
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.2.0",
+    "typescript": "^5.5.0",
+    "vazirmatn": "^33.0.3",
+    "vitest": "^2.1.0",
+    "wrangler": "^3.99.0"
+  }
+}

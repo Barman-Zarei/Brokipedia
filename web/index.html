@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>بروکی‌پدیا | Brokipedia</title>
+<script src="https://eitaa.com/js/eitaa-web-app.js" async></script>
+<style>
+@font-face{font-family:Vazirmatn;src:url(/fonts/vazirmatn.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#EAF2F1;--panel:#FFFFFF;--ink:#14285B;--mute:#5B6B8C;--line:#CBD9DA;--acc:#0E8F87;--acc-ink:#fff;--gold:#B8892B;--warn:#B3441F;--shadow:0 1px 0 rgba(20,40,91,.06),0 8px 30px -14px rgba(20,40,91,.25)}
+:root[data-theme=dark]{--bg:#0B1430;--panel:#121E43;--ink:#E7EEFA;--mute:#93A3C7;--line:#243459;--acc:#3CCFC4;--acc-ink:#06201E;--gold:#E0B85A;--warn:#F0875F;--shadow:0 8px 30px -14px rgba(0,0,0,.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B1430;--panel:#121E43;--ink:#E7EEFA;--mute:#93A3C7;--line:#243459;--acc:#3CCFC4;--acc-ink:#06201E;--gold:#E0B85A;--warn:#F0875F;--shadow:0 8px 30px -14px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.85 Vazirmatn,Vazir,"IRANSans","Segoe UI",Tahoma,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 96px}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.2px}
+.brand svg{width:30px;height:30px}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--mute);line-height:1;direction:ltr;text-align:right}
+.icons{display:flex;gap:4px}
+.ib{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--mute)}
+.ib:hover{background:var(--panel);color:var(--ink)}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero{padding:7vh 0 20px}
+.hero h1{font-size:clamp(26px,6vw,38px);line-height:1.5;margin:0 0 6px;font-weight:800}
+.hero p{margin:0 0 22px;color:var(--mute)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:10px}
+.box textarea{width:100%;border:0;background:transparent;resize:none;font:inherit;color:inherit;padding:8px 10px;min-height:56px;max-height:200px;outline:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 2px}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px}
+.seg button{padding:5px 12px;border-radius:9px;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:700}
+.go{background:var(--acc);color:var(--acc-ink);border-radius:12px;padding:8px 20px;font-weight:700}
+.go:disabled{opacity:.5}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 14px;font-size:14px;color:var(--mute)}
+.chip:hover{color:var(--ink);border-color:var(--acc)}
+.qa{margin-top:26px}
+.q{font-weight:800;font-size:19px;margin:0 0 14px}
+.trail{list-style:none;margin:0 0 16px;padding:0;border-inline-start:2px solid var(--line);padding-inline-start:14px}
+.trail li{position:relative;font-size:14px;color:var(--mute);padding:2px 0}
+.trail li::before{content:"";position:absolute;inset-inline-start:-21px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--line)}
+.trail li.on{color:var(--ink)}.trail li.on::before{background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent);animation:p 1.2s ease-in-out infinite}
+.trail li.ok::before{background:var(--acc)}.trail li.ok{color:var(--ink)}
+@keyframes p{50%{box-shadow:0 0 0 8px transparent}}
+@media (prefers-reduced-motion:reduce){.trail li.on::before{animation:none}}
+.ans{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 18px 10px;box-shadow:var(--shadow)}
+.ans h2,.ans h3,.ans h4{margin:1em 0 .3em;line-height:1.5}
+.ans p{margin:.6em 0}.ans ul,.ans ol{padding-inline-start:22px}
+.ans code{background:var(--bg);padding:1px 6px;border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:.9em;direction:ltr;unicode-bidi:isolate}
+.ans pre{background:var(--bg);padding:12px;border-radius:12px;overflow:auto;direction:ltr;text-align:left}.ans pre code{padding:0;background:none}
+.ans .tw{overflow-x:auto}.ans table{border-collapse:collapse;min-width:100%}.ans th,.ans td{border:1px solid var(--line);padding:6px 10px;text-align:start}
+.ans a{color:var(--acc)}.ans sup a{text-decoration:none;font-weight:700;padding:0 2px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.badge{font-size:13px;border-radius:999px;padding:2px 12px;border:1px solid var(--line);color:var(--mute)}
+.badge.hi{color:var(--acc);border-color:var(--acc)}.badge.lo{color:var(--warn);border-color:var(--warn)}
+.act{display:flex;gap:6px;margin:8px 0}.act button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:4px 12px;font-size:14px;color:var(--mute)}.act button:hover{color:var(--ink)}
+.src{border:1px solid var(--line);background:var(--panel);border-radius:12px;margin:8px 0;overflow:hidden}
+.src summary{cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:center;list-style:none}
+.src summary::-webkit-details-marker{display:none}
+.src .n{min-width:24px;height:24px;border-radius:8px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:13px;font-weight:700}
+.src .t{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src .c{height:6px;width:54px;border-radius:3px;background:var(--line);overflow:hidden}.src .c i{display:block;height:100%;background:var(--gold)}
+.src .d{padding:0 14px 12px;font-size:13px;color:var(--mute);direction:ltr;text-align:left;word-break:break-all}
+.warn{color:var(--warn);font-size:14px}
+.sheet{position:fixed;inset:0;background:rgba(5,10,25,.5);display:none;z-index:9}
+.sheet.open{display:block}
+.panel{position:absolute;inset-block:0;inset-inline-start:0;width:min(360px,92vw);background:var(--panel);padding:16px;overflow:auto;padding-top:calc(16px + env(safe-area-inset-top))}
+.panel h3{margin:0 0 10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px}.row:hover{background:var(--bg)}
+.row button.o{flex:1;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .x{color:var(--warn);font-size:13px}
+.set label{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.set select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 8px}
+.empty{color:var(--mute);padding:12px 4px}
+.lg{position:absolute;inset:0;margin:auto;height:fit-content;width:min(380px,92vw);background:var(--panel);border-radius:20px;padding:26px 22px;text-align:center;box-shadow:var(--shadow)}
+.lg h3{margin:0 0 6px;font-size:20px}.lg p{margin:0 0 18px;color:var(--mute);font-size:14px}
+#gBtn{display:flex;justify-content:center;min-height:44px;margin-bottom:12px}
+.lg .guest{border:1px solid var(--line);border-radius:12px;padding:8px 18px;color:var(--mute)}.lg .guest:hover{color:var(--ink)}
+.lg .err{color:var(--warn);font-size:14px;min-height:20px}
+.out{color:var(--warn);padding:12px 0;width:100%;text-align:start}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--ink)"/><path d="M8 9h8.5a4.5 4.5 0 0 1 0 9H8zM8 18h9.5a4 4 0 0 1 0 8H8z" fill="none" stroke="var(--acc)" stroke-width="2.4" stroke-linejoin="round"/><circle cx="23.5" cy="9.5" r="2.2" fill="var(--gold)"/></svg>
+    <div><span data-t="brand">بروکی‌پدیا</span><small>Brokipedia</small></div>
+  </div>
+  <div class="icons">
+    <button class="ib" id="bNew" aria-label="جدید"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="ib" id="bHist" aria-label="تاریخچه"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg></button>
+    <button class="ib" id="bSet" aria-label="تنظیمات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14 3h-4l-.6 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2L10 21h4l.6-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg></button>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <h1 data-t="h1">هر چیزی را بپرس. با منبع جواب می‌گیری.</h1>
+  <p data-t="sub">اول دانش ذخیره‌شده را می‌گردد، بعد در منابع معتبر پژوهش می‌کند و پیش از پاسخ، منابع را با هم مقایسه می‌کند.</p>
+</section>
+
+<div class="box" id="box">
+  <textarea id="q" rows="2" maxlength="800" data-p="ph" placeholder="سؤالت را بنویس…" aria-label="سؤال"></textarea>
+  <div class="bar">
+    <div class="seg" role="group"><button id="mQ" aria-pressed="true" data-t="quick">پاسخ سریع</button><button id="mD" aria-pressed="false" data-t="deep">پژوهش عمیق</button></div>
+    <button class="go" id="go" data-t="ask">بپرس</button>
+  </div>
+</div>
+<div class="ideas" id="ideas"></div>
+<main id="out"></main>
+</div>
+
+<div class="sheet" id="hist"><div class="panel"><h3 data-t="history">تاریخچه</h3><div id="histList"></div></div></div>
+<div class="sheet" id="login"><div class="lg"><h3 data-t="signin">ورود</h3><p data-t="loginHint">برای ذخیره‌ی تاریخچه‌ات وارد شو.</p><div id="gBtn"></div><button class="guest" id="bGuest" data-t="guest" hidden>ادامه به‌عنوان مهمان</button><div class="err" id="lgErr"></div></div></div>
+<div class="sheet" id="sett"><div class="panel set"><h3 data-t="settings">تنظیمات</h3>
+  <div id="who" class="empty"></div>
+  <label><span data-t="theme">پوسته</span><select id="theme"><option value="auto">خودکار</option><option value="light">روشن</option><option value="dark">تیره</option></select></label>
+  <button class="out" id="bOut" data-t="logout">خروج از حساب</button>
+  <label><span data-t="defmode">حالت پیش‌فرض</span><select id="defmode"><option value="quick">پاسخ سریع</option><option value="deep">پژوهش عمیق</option></select></label>
+</div></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const L=(navigator.language||'fa').startsWith('fa')?'fa':'en';
+const T={fa:{ph:'سؤالت را بنویس…',ask:'بپرس',quick:'پاسخ سریع',deep:'پژوهش عمیق',history:'تاریخچه',settings:'تنظیمات',theme:'پوسته',defmode:'حالت پیش‌فرض',copy:'کپی',copied:'کپی شد',regen:'پاسخ دوباره',del:'حذف',none:'گفتگویی نیست.',sources:'منابع',conf:'اطمینان',cached:'از حافظه',unver:'تأییدنشده',err:'خطا در دریافت پاسخ. دوباره تلاش کن.',rate:'تعداد درخواست‌ها زیاد است؛ چند دقیقه صبر کن.',unavail:'منبع در دسترس نبود:',conflict:'ناسازگاری احتمالی بین منابع',
+ st:{understand:'فهم سؤال',cache:'بررسی حافظه',internal:'جستجوی دانش داخلی',research:'پژوهش در منابع',verification:'تأیید و مقایسه منابع',answering:'نوشتن پاسخ'},
+ ideas:['فتوسنتز چطور کار می‌کند؟','تفاوت DNA و RNA چیست؟','آخرین دستاوردهای ناسا'],h1:'هر چیزی را بپرس. با منبع جواب می‌گیری.',sub:'اول دانش ذخیره‌شده را می‌گردد، بعد در منابع معتبر پژوهش می‌کند و پیش از پاسخ، منابع را با هم مقایسه می‌کند.',brand:'بروکی‌پدیا',signin:'ورود',loginHint:'با حساب گوگل وارد شو تا تاریخچه‌ات ذخیره شود.',guest:'ادامه به‌عنوان مهمان',logout:'خروج از حساب',loginErr:'ورود انجام نشد. دوباره تلاش کن.',e_llm_model:'مدل هوش مصنوعی از دسترس خارج شده. متغیر GROQ_MODEL را پاک کن یا نام مدل جدید بگذار.',e_llm_auth:'کلید Groq نامعتبر است. GROQ_API_KEY را بررسی کن.',e_llm_rate:'سقف درخواست Groq پر شده؛ کمی بعد دوباره تلاش کن.',e_llm_network:'اتصال به Groq برقرار نشد.',expired:'نشست تمام شده؛ صفحه را دوباره باز کن.',e_search_failed:'جستجو در وب ناموفق بود. برای پایداری، یک کلید موتور جستجو (مثلاً TAVILY_API_KEY) در تنظیمات Worker بگذار.'},
+ en:{ph:'Ask anything…',ask:'Ask',quick:'Quick answer',deep:'Deep research',history:'History',settings:'Settings',theme:'Theme',defmode:'Default mode',copy:'Copy',copied:'Copied',regen:'Regenerate',del:'Delete',none:'No conversations.',sources:'Sources',conf:'Confidence',cached:'From memory',unver:'Unverified',err:'Could not get an answer. Try again.',rate:'Too many requests; wait a few minutes.',unavail:'Source unavailable:',conflict:'Possible conflict between sources',
+ st:{understand:'Understanding',cache:'Checking memory',internal:'Searching stored knowledge',research:'Researching sources',verification:'Verifying & comparing',answering:'Writing answer'},
+ ideas:['How does photosynthesis work?','DNA vs RNA','Latest NASA discoveries'],h1:'Ask anything. Get answers with sources.',sub:'It searches stored knowledge first, researches trusted sources, and cross-checks them before answering.',brand:'Brokipedia',signin:'Sign in',loginHint:'Continue with Google to keep your history.',guest:'Continue as guest',logout:'Sign out',loginErr:'Sign-in failed. Try again.',e_llm_model:'The AI model was retired. Remove GROQ_MODEL or set a current model name.',e_llm_auth:'Groq key is invalid. Check GROQ_API_KEY.',e_llm_rate:'Groq rate limit reached; try again shortly.',e_llm_network:'Could not reach Groq.',expired:'Session expired; reload the page.',e_search_failed:'Web search failed. For reliability add a search-engine key (e.g. TAVILY_API_KEY) in the Worker settings.'}}[L];
+document.documentElement.lang=L;document.documentElement.dir=L==='fa'?'rtl':'ltr';
+document.querySelectorAll('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(typeof v==='string')e.textContent=v});
+document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=T[e.dataset.p]);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let token=null,mode='quick',convId=null,lastQ='',busy=false,srcs=[];
+const EW=window.Eitaa?.WebApp||window.Telegram?.WebApp;
+try{EW?.ready?.();EW?.expand?.()}catch{}
+/* ---------- markdown (escaped first; links limited to https) ---------- */
+function md(src){
+  let s=esc(src);const code=[];
+  s=s.replace(/```[\w-]*\n([\s\S]*?)```/g,(_,c)=>{code.push(c);return `\u0000${code.length-1}\u0000`});
+  const inl=t=>t.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\n]+)\*/g,'$1<i>$2</i>')
+   .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+   .replace(/\[(\d{1,2})\]/g,(m,n)=>srcs[n-1]?`<sup><a href="#s${n}">[${n}]</a></sup>`:m);
+  const lines=s.split('\n');let o='',list=null,i=0;
+  const close=()=>{if(list){o+=`</${list}>`;list=null}};
+  while(i<lines.length){const l=lines[i];
+    if(/^\|.+\|\s*$/.test(l)&&/^\|[\s:|-]+\|\s*$/.test(lines[i+1]||'')){close();const rows=[];while(i<lines.length&&/^\|.+\|\s*$/.test(lines[i])){if(!/^\|[\s:|-]+\|\s*$/.test(lines[i]))rows.push(lines[i].trim().slice(1,-1).split('|').map(c=>inl(c.trim())));i++}
+      o+='<div class="tw"><table><thead><tr>'+rows[0].map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+rows.slice(1).map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+'</tbody></table></div>';continue}
+    let m;
+    if(m=l.match(/^(#{1,4})\s+(.*)/)){close();const n=Math.min(m[1].length+1,4);o+=`<h${n}>${inl(m[2])}</h${n}>`}
+    else if(m=l.match(/^\s*[-*]\s+(.*)/)){if(list!=='ul'){close();o+='<ul>';list='ul'}o+=`<li>${inl(m[1])}</li>`}
+    else if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=='ol'){close();o+='<ol>';list='ol'}o+=`<li>${inl(m[1])}</li>`}
+    else if(l.trim()===''){close()}
+    else{close();o+=`<p>${inl(l)}</p>`}
+    i++}
+  close();return o.replace(/\u0000(\d+)\u0000/g,(_,n)=>`<pre><code>${code[n]}</code></pre>`).replace(/<p>\u0000(\d+)\u0000<\/p>/g,(_,n)=>`<pre><code>${code[n]}</code></pre>`)}
+/* ---------- api ---------- */
+async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})}});return r}
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+function loadGIS(cb){if(window.google?.accounts?.id)return cb();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=cb;document.head.append(s)}
+async function finish(j){token=j.token;store.set('bk_t',token);$('#who').textContent=j.name||'';$('#login').classList.remove('open');await loadSettings()}
+async function guestLogin(){const r=await fetch('/api/auth/guest',{method:'POST'});if(r.ok){await finish(await r.json());return true}return false}
+function showLogin(cfg){
+  $('#login').classList.add('open');const g=$('#bGuest');g.hidden=!cfg.guest;g.onclick=async()=>{if(!(await guestLogin()))$('#lgErr').textContent=T.loginErr};
+  if(cfg.google)loadGIS(()=>{window.google.accounts.id.initialize({client_id:cfg.google,callback:async resp=>{
+      const r=await fetch('/api/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:resp.credential})});
+      if(r.ok)await finish(await r.json());else $('#lgErr').textContent=T.loginErr}});
+    window.google.accounts.id.renderButton($('#gBtn'),{theme:'outline',size:'large',type:'standard',text:'continue_with',shape:'pill',width:280,locale:L})})}
+async function login(){
+  let cfg={guest:true,google:'',eitaa:false};
+  try{const r=await fetch('/api/config');if(r.ok)cfg=await r.json()}catch{}
+  const init=EW?.initData;
+  if(init&&cfg.eitaa){const r=await fetch('/api/auth/eitaa',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:init})});if(r.ok){await finish(await r.json());return}}
+  const saved=store.get('bk_t');
+  if(saved){token=saved;const r=await api('/api/settings');if(r.ok){$('#login').classList.remove('open');await loadSettings();return}token=null;store.del('bk_t')}
+  if(!cfg.google&&cfg.guest){await guestLogin();return}
+  showLogin(cfg)}
+async function loadSettings(){const r=await api('/api/settings');if(!r.ok)return;const s=await r.json();$('#theme').value=s.theme;$('#defmode').value=s.default_mode;applyTheme(s.theme);setMode(s.default_mode)}
+function applyTheme(t){const r=document.documentElement;t==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',t)}
+function setMode(m){mode=m;$('#mQ').setAttribute('aria-pressed',m==='quick');$('#mD').setAttribute('aria-pressed',m==='deep')}
+/* ---------- ask ---------- */
+async function ask(q,{keepConv}={}){
+  q=q.trim();if(q.length<2||busy)return;busy=true;lastQ=q;if(!keepConv)convId=convId;srcs=[];
+  $('#hero').style.display='none';$('#ideas').style.display='none';$('#go').disabled=true;
+  const out=$('#out');const stages=['understand','cache','internal','research','verify','answer'];
+  const sec=document.createElement('section');sec.className='qa';
+  sec.innerHTML=`<h2 class="q">${esc(q)}</h2><ol class="trail"></ol><div class="warn"></div><div class="ans" hidden></div><div class="meta"></div><div class="act" hidden></div><div class="fu ideas"></div><div class="sl"></div>`;
+  out.prepend(sec);const trail=sec.querySelector('.trail'),ans=sec.querySelector('.ans'),meta=sec.querySelector('.meta'),act=sec.querySelector('.act'),sl=sec.querySelector('.sl'),warn=sec.querySelector('.warn');
+  let text='',cur=null;
+  const stage=id=>{if(cur)cur.className='ok';const li=document.createElement('li');li.className='on';li.textContent=T.st[id==='verify'?'verification':id==='answer'?'answering':id==='research'?'research':id==='internal'?'internal':id]||id;trail.append(li);cur=li};
+  const render=()=>{ans.hidden=false;ans.innerHTML=md(text)};
+  try{
+    const r=await api('/api/ask',{method:'POST',body:JSON.stringify({question:q,mode,conversationId:convId||undefined})});
+    if(r.status===429){warn.textContent=T.rate;throw 0}if(r.status===401){store.del('bk_t');token=null;warn.textContent=T.expired;throw 0}if(!r.ok)throw new Error(r.status);
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+    for(;;){const{value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+      while((i=buf.indexOf('\n\n'))>=0){const blk=buf.slice(0,i);buf=buf.slice(i+2);const m=blk.match(/event: (.+)\ndata: (.+)/);if(!m)continue;const d=JSON.parse(m[2]);
+        if(m[1]==='meta')convId=d.conversationId;
+        else if(m[1]==='stage')stage(d.id);
+        else if(m[1]==='warning')warn.textContent=T.unavail+' '+d.unavailable.join(', ');
+        else if(m[1]==='sources'){srcs=d;sl.innerHTML=d.length?`<h3>${T.sources}</h3>`+d.map((s,k)=>`<details class="src" id="s${k+1}"><summary><span class="n">${k+1}</span><span class="t">${esc(s.title||s.url)}</span><span class="c" title="${T.conf}"><i style="width:${Math.round(s.credibility*100)}%"></i></span></summary><div class="d"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.url)}</a><br>${esc(s.provider)}</div></details>`).join(''):''}
+        else if(m[1]==='token'){text+=d.text;render()}
+        else if(m[1]==='followups'){sec.querySelector('.fu').innerHTML=d.map(x=>`<button class="chip">${esc(x)}</button>`).join('');sec.querySelectorAll('.fu .chip').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;submit()})}
+        else if(m[1]==='error'){warn.textContent=(T['e_'+d.code]||T.err)+(d.detail?' ['+d.detail+']':'');throw 0}
+        else if(m[1]==='done'){if(cur)cur.className='ok';const c=Math.round((d.confidence||0)*100);
+          meta.innerHTML=`<span class="badge ${c>=80?'hi':c<50?'lo':''}">${T.conf}: ${c}%</span>`+(d.cached?`<span class="badge">${T.cached}</span>`:'')+(d.conflicts?`<span class="badge lo">${T.conflict}</span>`:'')+(c<80&&c>0?`<span class="badge">${T.unver}</span>`:'');
+          act.hidden=false;act.innerHTML=`<button id="cp">${T.copy}</button><button id="rg">${T.regen}</button>`;
+          act.querySelector('#cp').onclick=async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent=T.copied}catch{}};
+          act.querySelector('#rg').onclick=()=>ask(lastQ,{keepConv:true})}}}
+  }catch(e){if(!warn.textContent)warn.textContent=T.err}
+  busy=false;$('#go').disabled=false;$('#q').value='';
+}
+const submit=()=>ask($('#q').value);
+$('#go').onclick=submit;$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit()}});
+$('#mQ').onclick=()=>setMode('quick');$('#mD').onclick=()=>setMode('deep');
+$('#ideas').innerHTML=T.ideas.map(x=>`<button class="chip">${esc(x)}</button>`).join('');
+$('#ideas').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{$('#q').value=b.textContent;submit()});
+$('#bNew').onclick=()=>{convId=null;$('#out').innerHTML='';$('#hero').style.display='';$('#ideas').style.display=''};
+/* ---------- history / settings ---------- */
+const sheet=(id,o)=>$(id).classList.toggle('open',o);
+document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)s.classList.remove('open')}));
+$('#bHist').onclick=async()=>{sheet('#hist',true);const r=await api('/api/conversations');const list=r.ok?await r.json():[];
+  $('#histList').innerHTML=list.length?list.map(c=>`<div class="row"><button class="o" data-id="${c.id}">${esc(c.title)}</button><button class="x" data-del="${c.id}">${T.del}</button></div>`).join(''):`<div class="empty">${T.none}</div>`;
+  $('#histList').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>openConv(b.dataset.id));
+  $('#histList').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{await api('/api/conversations/'+b.dataset.del,{method:'DELETE'});if(convId===b.dataset.del)$('#bNew').click();$('#bHist').click()})};
+async function openConv(id){const r=await api('/api/conversations/'+id);if(!r.ok)return;const c=await r.json();convId=id;sheet('#hist',false);$('#hero').style.display='none';$('#ideas').style.display='none';
+  $('#out').innerHTML=c.messages.reduce((h,m)=>{if(m.role==='user')return h+`<section class="qa"><h2 class="q">${esc(m.content)}</h2>`;srcs=m.sources_json?JSON.parse(m.sources_json):[];return h+`<div class="ans">${md(m.content)}</div>`+srcs.map((s,k)=>`<details class="src" id="s${k+1}"><summary><span class="n">${k+1}</span><span class="t">${esc(s.title||s.url)}</span></summary><div class="d"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.url)}</a></div></details>`).join('')+'</section>'},'')}
+$('#bSet').onclick=()=>sheet('#sett',true);
+const save=async()=>{const t=$('#theme').value,d=$('#defmode').value;applyTheme(t);setMode(d);await api('/api/settings',{method:'PUT',body:JSON.stringify({theme:t,default_mode:d})})};
+$('#theme').onchange=save;$('#defmode').onchange=save;
+$('#bOut').onclick=()=>{store.del('bk_t');token=null;location.reload()};
+login();
+})();
+</script>
+</body>
+</html>

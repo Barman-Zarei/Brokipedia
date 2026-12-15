@@ -1,0 +1,9 @@
+{
+    "appId": "com.barman.brokipedia",
+    "appName": "Brokipedia",
+    "webDir": "www",
+    "server": {
+      "url": "https://brokipedia.code-barman.workers.dev",
+      "cleartext": false
+    }
+  }
